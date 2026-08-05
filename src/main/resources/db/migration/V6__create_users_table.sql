@@ -1,0 +1,28 @@
+CREATE TABLE users (
+    user_id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    employee_id VARCHAR(50) UNIQUE NOT NULL,
+    username VARCHAR(100) NOT NULL,
+    active_date DATE,
+    deactive_date DATE,
+    active_user BOOLEAN DEFAULT TRUE,
+    user_code VARCHAR(50),
+    user_label VARCHAR(100),
+    user_type VARCHAR(50),
+    office_id BIGINT,
+    designation_id BIGINT,
+    category_id BIGINT,
+    licence VARCHAR(100),
+    sign VARCHAR(255),
+    stamp VARCHAR(255),
+    arabic_name VARCHAR(150),
+    email VARCHAR(150),
+    mobile VARCHAR(20),
+    credential_id BIGINT UNIQUE,
+    created_by BIGINT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (credential_id) REFERENCES credentials(credential_id),
+    FOREIGN KEY (office_id) REFERENCES offices(office_id),
+    FOREIGN KEY (designation_id) REFERENCES designations(designation_id),
+    FOREIGN KEY (category_id) REFERENCES categories(category_id)
+);
+
